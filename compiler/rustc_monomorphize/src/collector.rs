@@ -1682,7 +1682,8 @@ impl<'v> RootCollector<'_, 'v> {
                         ty::Coroutine(cor_id, _args) => {
                             let tcx = self.tcx;
                             let parent_id = tcx.parent(cor_id);
-                            tcx.def_kind(parent_id) == DefKind::Fn
+                            (tcx.def_kind(parent_id) == DefKind::Fn
+                                || tcx.codegen_fn_attrs(cor_id).inline == InlineAttr::Never)
                                 && tcx.asyncness(parent_id).is_async()
                                 && tcx.visibility(parent_id).is_public()
                         }
